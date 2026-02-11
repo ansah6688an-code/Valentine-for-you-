@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Promise Day 💖</title>
+<style>
+body{
+    margin:0;
+    font-family: 'Comic Sans MS', cursive;
+    background: linear-gradient(135deg,#ff9a9e,#fad0c4);
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    overflow:hidden;
+}
+.box{
+    background:white;
+    padding:25px;
+    border-radius:20px;
+    width:90%;
+    max-width:350px;
+    box-shadow:0 10px 25px rgba(0,0,0,0.3);
+}
+button{
+    padding:10px 20px;
+    margin:10px;
+    border:none;
+    border-radius:20px;
+    font-size:16px;
+    cursor:pointer;
+}
+.yes{ background:#ff4d6d; color:white; }
+.no{ background:#ccc; }
+
+.hearts span{
+    position:fixed;
+    bottom:0;
+    font-size:20px;
+    animation:fly 5s linear infinite;
+}
+@keyframes fly{
+    0%{transform:translateY(0);opacity:1;}
+    100%{transform:translateY(-100vh);opacity:0;}
+}
+
+.popup{
+    position:fixed;
+    top:0;left:0;
+    width:100%;height:100%;
+    background:rgba(0,0,0,0.6);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+.popup-box{
+    background:white;
+    padding:25px;
+    border-radius:20px;
+    animation:pop 0.5s ease;
+}
+@keyframes pop{
+    from{transform:scale(0);}
+    to{transform:scale(1);}
+}
+</style>
+</head>
+
+<body>
+
+<div class="box" id="content">
+    <h2>💖 Will you be my Valentine? 💖</h2>
+    <button class="yes" onclick="yesClick()">Yes</button>
+    <button class="no" onclick="noClick()">No</button>
+</div>
+
+<!-- Vintunnava song from your Drive -->
+<audio id="song" loop>
+  <source src="https://docs.google.com/uc?export=download&id=1C4rFxUG-KtxIGGEyaLYAitkvx4z_bneM" type="audio/mpeg">
+</audio>
+
+<script>
+let noCount = 0;
+let yesCount = 0;
+
+function noClick(){
+    noCount++;
+    if(noCount==1){
+        alert("Niku nenu istam ledu ani munde telusu 😌");
+    }else if(noCount==2){
+        alert("Malli No aa? Evaryina unara enti? 😏");
+    }else{
+        alert("No option assalu work avvadu 😂 Try Yes!");
+    }
+}
+
+function yesClick(){
+    yesCount++;
+
+    if(yesCount==1){
+        alert("Baga alochinchu… niku ok na? 🤔");
+    }
+    else if(yesCount==2){
+        alert("Nannu baristava… nijam ga? 🥺");
+    }
+    else if(yesCount==3){
+        alert("Baga alochinchu… malli okasari 💭");
+    }
+    else{
+        document.getElementById("content").innerHTML = `
+        <h2 id="line1"></h2>
+        <h3 id="line2"></h3>
+        <p id="line3"></p>
+        <img id="sticker" src="https://docs.google.com/uc?export=download&id=1nOVaodVg2uhIU9fsg4ZD1KYEq6HcjNwi" style="width:150px;margin:10px;border-radius:20px;">
+        <h1 id="line4"></h1>
+        `;
+        document.getElementById("song").play();
+        createHearts();
+        typeEffect("line1","Good Boy Rajinikar 💖",50,()=>{
+            typeEffect("line2","Naku telusu nannu vodhilesi ekkadiki velav ani 💞",50,()=>{
+                typeEffect("line3",
+                "I love you ❤️ I promise to stay, to care, to laugh with you, and to choose you every single day.",
+                35,()=>{
+                    document.getElementById("line4").innerHTML="🤗🤗🤗";
+                    showPopup();
+                });
+            });
+        });
+    }
+}
+
+function typeEffect(id,text,speed,callback){
+    let i=0;
+    let el=document.getElementById(id);
+    let timer=setInterval(()=>{
+        el.innerHTML+=text.charAt(i);
+        i++;
+        if(i>=text.length){
+            clearInterval(timer);
+            if(callback) callback();
+        }
+    },speed);
+}
+
+function showPopup(){
+    setTimeout(()=>{
+        let pop=document.createElement("div");
+        pop.className="popup";
+        pop.innerHTML=`
+        <div class="popup-box">
+            <h2>💍 Promise Accepted 💖</h2>
+            <p>Forever & Always 🤍</p>
+        </div>`;
+        document.body.appendChild(pop);
+    },800);
+}
+
+function createHearts(){
+    setInterval(()=>{
+        let heart=document.createElement("span");
+        heart.innerHTML="💖";
+        heart.style.left=Math.random()*100+"vw";
+        heart.style.animationDuration=(Math.random()*2+3)+"s";
+        document.body.appendChild(heart);
+        setTimeout(()=>heart.remove(),5000);
+    },300);
+}
+</script>
+
+</body>
+</html>
